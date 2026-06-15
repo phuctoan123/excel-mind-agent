@@ -1,0 +1,17 @@
+.venv/
+.venv_old/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+htmlcov/
+.coverage
+test_auth.db
+data/
+frontend/node_modules/
+frontend/dist/
+.vscode/
+.idea/
+*.log
+*.sqlite
+*.db
