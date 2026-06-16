@@ -15,3 +15,7 @@ frontend/dist/
 *.log
 *.sqlite
 *.db
+
+*.md
+!README.md
+!frontend/README.md
