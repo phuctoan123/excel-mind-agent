@@ -20,8 +20,15 @@ class ChatAgent:
         self.llm = self._init_llm()
 
     def _init_llm(self):
-        """Initialize Chat model (Groq or OpenAI)"""
-        if settings.GROQ_API_KEY:
+        """Initialize Chat model (Groq, OpenAI, or Mistral)"""
+        if settings.MISTRAL_API_KEY and settings.LLM_PRIMARY == "mistral":
+            from langchain_mistralai import ChatMistralAI
+            return ChatMistralAI(
+                mistral_api_key=settings.MISTRAL_API_KEY,
+                model=settings.LLM_MODEL_MISTRAL,
+                temperature=0.0
+            )
+        elif settings.GROQ_API_KEY:
             from langchain_groq import ChatGroq
             return ChatGroq(
                 groq_api_key=settings.GROQ_API_KEY,
@@ -37,7 +44,7 @@ class ChatAgent:
             )
         else:
             # Fallback for testing/offline (mock or warning)
-            logger.warning("No LLM API keys found (GROQ_API_KEY or OPENAI_API_KEY). ChatAgent will run in dry-run mode.")
+            logger.warning("No LLM API keys found (MISTRAL, GROQ, or OPENAI). ChatAgent will run in dry-run mode.")
             return None
 
     def generate_compressed_schema(self, sheets: Dict[str, pd.DataFrame], force_full: bool = False) -> str:

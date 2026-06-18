@@ -13,6 +13,7 @@ langchain-core>=0.1.20
 langchain-groq>=0.0.1
 langchain-anthropic>=0.1.0
 langchain-openai>=0.1.0
+langchain-mistralai>=0.1.0
 groq>=0.4.0
 
 # Data Processing & Analysis

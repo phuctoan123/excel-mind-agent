@@ -139,7 +139,7 @@ class BusinessAnalystEngine:
             return enriched_warnings
 
         # Check for LLM API keys
-        has_key = settings.GROQ_API_KEY or settings.OPENAI_API_KEY or settings.ANTHROPIC_API_KEY
+        has_key = settings.MISTRAL_API_KEY or settings.GROQ_API_KEY or settings.OPENAI_API_KEY or settings.ANTHROPIC_API_KEY
 
         for warn in warnings:
             detail = warn["detail"]
@@ -164,7 +164,16 @@ class BusinessAnalystEngine:
                         f"Khuyến nghị: [Đề xuất 2 hành động cụ thể doanh nghiệp cần triển khai ngay để xử lý]\n"
                     )
 
-                    if settings.GROQ_API_KEY:
+                    if settings.MISTRAL_API_KEY and settings.LLM_PRIMARY == "mistral":
+                        from langchain_mistralai import ChatMistralAI
+                        llm = ChatMistralAI(
+                            mistral_api_key=settings.MISTRAL_API_KEY,
+                            model=settings.LLM_MODEL_MISTRAL,
+                            temperature=0.3
+                        )
+                        resp = llm.invoke(prompt)
+                        content = resp.content.strip()
+                    elif settings.GROQ_API_KEY:
                         from langchain_groq import ChatGroq
                         llm = ChatGroq(
                             groq_api_key=settings.GROQ_API_KEY,

@@ -350,7 +350,7 @@ class DataProfiler:
         # Check if LLM API keys are configured and try to call LLM
         from backend.app.config import settings
         
-        has_key = settings.GROQ_API_KEY or settings.OPENAI_API_KEY or settings.ANTHROPIC_API_KEY
+        has_key = settings.MISTRAL_API_KEY or settings.GROQ_API_KEY or settings.OPENAI_API_KEY or settings.ANTHROPIC_API_KEY
         
         if has_key:
             try:
@@ -371,8 +371,17 @@ class DataProfiler:
                     f"3. Khuyến nghị hành động tiếp theo cho doanh nghiệp để xác thực số liệu này (vui lòng sử dụng rõ từ khóa 'Khuyến nghị' trong câu đề xuất)."
                 )
                 
-                # Try Groq first as it is preferred and fast
-                if settings.GROQ_API_KEY:
+                # Try Mistral or Groq first as it is preferred and fast
+                if settings.MISTRAL_API_KEY and settings.LLM_PRIMARY == "mistral":
+                    from langchain_mistralai import ChatMistralAI
+                    llm = ChatMistralAI(
+                        mistral_api_key=settings.MISTRAL_API_KEY,
+                        model=settings.LLM_MODEL_MISTRAL,
+                        temperature=0.3
+                    )
+                    resp = llm.invoke(prompt)
+                    return resp.content.strip()
+                elif settings.GROQ_API_KEY:
                     from langchain_groq import ChatGroq
                     llm = ChatGroq(
                         groq_api_key=settings.GROQ_API_KEY,

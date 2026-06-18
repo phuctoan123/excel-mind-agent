@@ -45,10 +45,11 @@ class Settings(BaseSettings):
     ENV: str = "development"  # development, staging, production
     
     # LLM Configuration
-    LLM_PRIMARY: str = "groq"  # groq, claude, openai
+    LLM_PRIMARY: str = "mistral"  # groq, claude, openai, mistral
     LLM_MODEL_GROQ: str = "llama-3.3-70b-versatile"
     LLM_MODEL_CLAUDE: str = "claude-3-5-sonnet-20241022"
     LLM_MODEL_OPENAI: str = "gpt-4o"
+    LLM_MODEL_MISTRAL: str = "mistral-large-latest"
     LLM_TEMPERATURE: float = 0.7
     LLM_MAX_TOKENS: int = 4000
     
@@ -56,6 +57,7 @@ class Settings(BaseSettings):
     GROQ_API_KEY: Optional[str] = None
     ANTHROPIC_API_KEY: Optional[str] = None
     OPENAI_API_KEY: Optional[str] = None
+    MISTRAL_API_KEY: Optional[str] = None
     
     # File Upload & Storage
     MAX_FILE_SIZE_MB: int = 100
